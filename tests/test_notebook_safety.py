@@ -65,7 +65,7 @@ class NotebookSafetyTests(unittest.TestCase):
                     if not line.lstrip().startswith(("%", "!"))
                 ]
                 with self.subTest(path=path, cell=index):
-                    ast.parse("\\n".join(python_lines), filename=f"{path}:cell-{index}")
+                    ast.parse("\n".join(python_lines), filename=f"{path}:cell-{index}")
 
     def test_changed_notebooks_do_not_keep_stale_execution_outputs(self):
         changed = [

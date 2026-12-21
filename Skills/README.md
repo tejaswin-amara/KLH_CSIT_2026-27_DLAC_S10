@@ -40,6 +40,8 @@ flowchart LR
  D --> E["CO5 · Optimise tensor code"] --> F["CO6 · Engineer GPU kernels"]
 ```
 
+<a id="co1"></a>
+
 ## CO1 · M1 · The Deep Learning System as a Whole
 
 Analyse a deep-learning system as a layered stack—served model, inference-optimisation pipeline, trained checkpoints, architecture, tensor primitives and GPU hardware—and trace one inference request from API to GPU kernel.
@@ -54,6 +56,8 @@ Analyse a deep-learning system as a layered stack—served model, inference-opti
 | [**06**](./skill%2006/README.md) | Dataset Audit and Visualisation: Class Distribution, Image Quality and Annotation Validation | Script present · CIFAR-10 baseline mismatch |
 | [**07**](./skill%2007/README.md) | Model Artefact Lifecycle: Architecture, Trained Checkpoint, ONNX Graph and TensorRT Engine | Partial notebook output · export not demonstrated |
 | [**08**](./skill%2008/README.md) | GPU Inference Execution Path and System-Level Bottleneck Identification | Captured T4 benchmark · synthetic CNN |
+
+<a id="co2"></a>
 
 ## CO2 · M2 · Inference Optimisation
 
@@ -70,6 +74,8 @@ Apply quantisation, pruning, distillation, ONNX export, TensorRT compilation and
 | [**15**](./skill%2015/README.md) | Batching Strategy: Throughput, Latency Percentiles and Dynamic-Batch Experiments | Scaffold · implementation not present |
 | [**16**](./skill%2016/README.md) | TensorRT Engine Selection and Accuracy–Latency Trade-off Report | Scaffold · implementation not present |
 
+<a id="co3"></a>
+
 ## CO3 · M3 · Training Deep Networks
 
 Apply autograd, modern optimisers, learning-rate schedules, mixed precision, gradient accumulation, DDP and checkpointing to train deep networks reliably.
@@ -84,6 +90,8 @@ Apply autograd, modern optimisers, learning-rate schedules, mixed precision, gra
 | [**22**](./skill%2022/README.md) | Gradient Accumulation, Effective Batch Size and Gradient Clipping | Scaffold · implementation not present |
 | [**23**](./skill%2023/README.md) | Two-GPU Distributed Data Parallel Training with DistributedSampler | Scaffold · implementation not present |
 | [**24**](./skill%2024/README.md) | Full Checkpointing, Training Resumption, TensorBoard Logging and DDP Performance Evidence | Scaffold · implementation not present |
+
+<a id="co4"></a>
 
 ## CO4 · M4 · Deep Learning Architectures
 
@@ -100,6 +108,8 @@ Analyse CNN, detection and Transformer architectures and select a suitable desig
 | [**31**](./skill%2031/README.md) | Vision Transformer and Modern Hybrid Architectures: ViT, ConvNeXt and Swin Overview | Scaffold · implementation not present |
 | [**32**](./skill%2032/README.md) | Architecture Comparison and Selection Based on Detection Task and GPU Compute Budget | Scaffold · implementation not present |
 
+<a id="co5"></a>
+
 ## CO5 · M5 · Tensor Primitives and PyTorch
 
 Apply PyTorch tensor operations, broadcasting, contiguity, in-place versus functional operations, autograd graph reasoning and profiling to write efficient code.
@@ -114,6 +124,8 @@ Apply PyTorch tensor operations, broadcasting, contiguity, in-place versus funct
 | [**38**](./skill%2038/README.md) | Autograd Graph Inspection, Gradient Tracking and Activation-Memory Awareness | Scaffold · implementation not present |
 | [**39**](./skill%2039/README.md) | torch.profiler Trace Capture and TensorBoard Operator-Level Performance Analysis | Scaffold · implementation not present |
 | [**40**](./skill%2040/README.md) | Tensor-Code Optimisation, Correctness Validation and Before–After Profiling | Scaffold · implementation not present |
+
+<a id="co6"></a>
 
 ## CO6 · M6 · GPU and Accelerated Computing
 

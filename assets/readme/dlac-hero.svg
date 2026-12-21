@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" role="img" aria-labelledby="title desc">
+<title id="title">Deep Learning with Accelerated Computing</title>
+<desc id="desc">A layered VisionPort request route from traffic image and API through Triton and TensorRT to GPU execution.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07111f"/><stop offset=".55" stop-color="#0c1b2b"/><stop offset="1" stop-color="#111f29"/></linearGradient>
+ <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#76b900"/><stop offset="1" stop-color="#28c4dd"/></linearGradient>
+ <pattern id="grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M38 0H0V38" fill="none" stroke="#294158" stroke-width="1" opacity=".34"/></pattern>
+ <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+</defs>
+<rect width="1600" height="420" rx="24" fill="url(#bg)"/><rect width="1600" height="420" rx="24" fill="url(#grid)"/>
+<circle cx="1390" cy="78" r="180" fill="#76b900" opacity=".12" filter="url(#glow)"/><circle cx="1220" cy="340" r="145" fill="#28c4dd" opacity=".11" filter="url(#glow)"/>
+<g transform="translate(76 72)">
+ <rect x="0" y="0" width="7" height="240" rx="4" fill="url(#accent)"/>
+ <text x="34" y="25" fill="#9eb2c7" font-family="Inter,Segoe UI,sans-serif" font-size="17" letter-spacing="4">K L DEEMED TO BE UNIVERSITY · CSIT</text>
+ <text x="34" y="104" fill="#f4f8fc" font-family="Inter,Segoe UI,sans-serif" font-size="56" font-weight="750">DEEP LEARNING</text>
+ <text x="34" y="170" fill="#f4f8fc" font-family="Inter,Segoe UI,sans-serif" font-size="56" font-weight="750">WITH <tspan fill="#8ed02a">ACCELERATED</tspan></text>
+ <text x="34" y="236" fill="#f4f8fc" font-family="Inter,Segoe UI,sans-serif" font-size="56" font-weight="750">COMPUTING</text>
+ <text x="36" y="282" fill="#adc1d4" font-family="Inter,Segoe UI,sans-serif" font-size="20">25CS3112E · 2026–2027 EVEN SEMESTER · 4 CREDITS</text>
+</g>
+<g transform="translate(1010 74)">
+ <text x="0" y="0" fill="#c4d2df" font-family="Inter,Segoe UI,sans-serif" font-size="16" letter-spacing="3">VISIONPORT · REQUEST TO GPU</text>
+ <g transform="translate(0 34)">
+  <rect x="0" y="0" width="118" height="70" rx="12" fill="#132a3b" stroke="#4d6a7f"/><text x="59" y="29" text-anchor="middle" fill="#e8f0f6" font-size="15" font-family="Inter,Segoe UI,sans-serif">CLIENT</text><text x="59" y="50" text-anchor="middle" fill="#8da8bc" font-size="12" font-family="Inter,Segoe UI,sans-serif">IMAGE</text>
+  <path d="M120 35h24m-8-7 8 7-8 7" stroke="#76b900" stroke-width="3" fill="none"/>
+  <rect x="150" y="0" width="118" height="70" rx="12" fill="#132a3b" stroke="#4d6a7f"/><text x="209" y="29" text-anchor="middle" fill="#e8f0f6" font-size="15" font-family="Inter,Segoe UI,sans-serif">FASTAPI</text><text x="209" y="50" text-anchor="middle" fill="#8da8bc" font-size="12" font-family="Inter,Segoe UI,sans-serif">PREPROCESS</text>
+  <path d="M270 35h24m-8-7 8 7-8 7" stroke="#76b900" stroke-width="3" fill="none"/>
+  <rect x="300" y="0" width="118" height="70" rx="12" fill="#132a3b" stroke="#4d6a7f"/><text x="359" y="29" text-anchor="middle" fill="#e8f0f6" font-size="15" font-family="Inter,Segoe UI,sans-serif">TRITON</text><text x="359" y="50" text-anchor="middle" fill="#8da8bc" font-size="12" font-family="Inter,Segoe UI,sans-serif">SERVING</text>
+  <path d="M420 35h24m-8-7 8 7-8 7" stroke="#76b900" stroke-width="3" fill="none"/>
+  <rect x="450" y="0" width="118" height="70" rx="12" fill="#132a3b" stroke="#4d6a7f"/><text x="509" y="29" text-anchor="middle" fill="#e8f0f6" font-size="15" font-family="Inter,Segoe UI,sans-serif">TENSORRT</text><text x="509" y="50" text-anchor="middle" fill="#8da8bc" font-size="12" font-family="Inter,Segoe UI,sans-serif">ENGINE</text>
+ </g>
+ <path d="M509 105v40H275" fill="none" stroke="#28c4dd" stroke-width="3"/><path d="m283 137-8 8 8 8" fill="none" stroke="#28c4dd" stroke-width="3"/>
+ <rect x="170" y="146" width="210" height="70" rx="14" fill="#172c31" stroke="#76b900" stroke-width="2"/>
+ <text x="275" y="176" text-anchor="middle" fill="#dff7bd" font-family="Inter,Segoe UI,sans-serif" font-size="20" font-weight="700">GPU EXECUTION</text><text x="275" y="198" text-anchor="middle" fill="#91b4a1" font-family="Inter,Segoe UI,sans-serif" font-size="13">KERNELS · MEMORY · PARALLELISM</text>
+ <text x="0" y="272" fill="#a9bfce" font-family="Inter,Segoe UI,sans-serif" font-size="14">48 PRACTICAL SESSIONS</text><text x="265" y="272" fill="#8ed02a" font-family="Inter,Segoe UI,sans-serif" font-size="14" font-weight="700">6 COURSE OUTCOMES</text>
+ <text x="0" y="300" fill="#a9bfce" font-family="Inter,Segoe UI,sans-serif" font-size="14">PYTORCH · ONNX · TENSORRT · CUDA</text>
+</g>
+<path d="M72 376H1528" stroke="url(#accent)" stroke-width="3" opacity=".9"/>
+</svg>

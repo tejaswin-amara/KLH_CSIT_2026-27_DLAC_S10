@@ -1,3 +1,4 @@
+import ast
 import json
 import unittest
 from pathlib import Path
@@ -40,6 +41,31 @@ class NotebookSafetyTests(unittest.TestCase):
         self.assertNotIn("18.5 if not is_b4", source)
         self.assertIn('"SKIPPED"', source)
         self.assertIn("execute_async_v3", source)
+
+    def test_changed_notebook_python_cells_are_syntactically_valid(self):
+        changed = [
+            "Skills/skill 01/visionport_object_detection.ipynb",
+            "Skills/skill 04/VISIONPORT.ipynb",
+            "Skills/skill 05/TRAFFIC IMAGE PROCESSING.ipynb",
+            "Skills/skill 07/Deep_Learning_Experiment_7.ipynb",
+            "Skills/skill 08/8_GPU_Inference_Execution_Path_and_System_Level_Bottleneck_Identification.ipynb",
+            "Skills/skill 10/10_Prepare_YOLO_Style_Detector_for_Export_Inference_Wrapper_and_Tensor.ipynb",
+            "Skills/skill 11/PyTorch_to_ONNX_Export_Pipeline_and_ONNX_Graph_Validation.ipynb",
+            "Skills/skill 12/DLAC Skill 12.ipynb",
+            "Skills/skill 13/DLAC_Skill_13.ipynb",
+        ]
+        for path in changed:
+            notebook = read_notebook(path)
+            for index, cell in enumerate(notebook["cells"]):
+                if cell["cell_type"] != "code":
+                    continue
+                source = "".join(cell.get("source", []))
+                python_lines = [
+                    line for line in source.splitlines()
+                    if not line.lstrip().startswith(("%", "!"))
+                ]
+                with self.subTest(path=path, cell=index):
+                    ast.parse("\\n".join(python_lines), filename=f"{path}:cell-{index}")
 
     def test_changed_notebooks_do_not_keep_stale_execution_outputs(self):
         changed = [

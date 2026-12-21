@@ -4,7 +4,7 @@
 
 **M2 · Inference Optimisation** · `CO2` · Session 13 of 48
 
-![Captured TensorRT 11.5 run · T4](https://img.shields.io/badge/Captured_TensorRT_11.5_run_%C2%B7_T4-2E8B57?style=flat-square)
+![Real TensorRT execution · hardware-dependent](https://img.shields.io/badge/Captured_TensorRT_11.5_run_%C2%B7_T4-2E8B57?style=flat-square)
 
 [Course overview](../../README.md) · [48-session index](../README.md) · [Module CO2](../README.md#co2)
 
@@ -21,7 +21,7 @@
 | **Course outcome** | **CO2** · BTL 3 · Apply |
 | **Module** | M2 · Inference Optimisation |
 | **Lab focus** | TensorRT Engine Compilation: Builder Configuration and FP32/FP16 Precision |
-| **Repository status** | Captured TensorRT 11.5 run · T4 |
+| **Repository status** | TensorRT notebook rewritten; CUDA/TensorRT execution required for engine validation |
 
 ### Objective
 
@@ -81,11 +81,13 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The notebook reports Tesla T4, CUDA 13.0, TensorRT 11.5.0.63, ONNX 1.23.2 and ORT 1.32.0. FP32/FP16 engines are built with dynamic batch profiles. Captured parity: max absolute difference 0.001038 and cosine similarity 1.0; five detections in each path. Batch 1 latency: FP32 7.54 ms, FP16 5.65 ms (1.34×); batch 4: FP32 20.37 ms, FP16 21.37 ms (0.95×).
+The previous revision stored TensorRT 11.5 results, including FP32/FP16 timings. Those values are historical and are not validation of the rewritten notebook. The new workflow exports a real YOLOv8n ONNX model, validates ONNX Runtime output, and only builds/benchmarks a TensorRT engine when CUDA and TensorRT are installed. It compares batch 1 and batch 4 outputs against ONNX Runtime and writes a JSON report.
 
 
-> [!WARNING]
-> The ONNX export log identifies CPU execution on an Intel Xeon despite the notebook's Tesla T4 hardware audit. FP16 is slower at batch 4. Treat this as captured experimental evidence, not a universal deployment recommendation; rerun with pinned environment and GPU execution validated.
+> [!IMPORTANT]
+> The notebook no longer generates mock engine artefacts, copied outputs, fabricated build durations or fallback latency values. If CUDA or TensorRT is missing, FP32/FP16 engine work is reported as `SKIPPED`, not PASS. A real build or inference/parity error is reported as `FAILED`. The old `image.png` is a legacy output from the previous notebook and should not be interpreted as current-run evidence.
+
+The TensorRT path is hardware-dependent and has not been independently executed by the repository's CPU-only CI workflow.
 
 ## Validation checklist
 

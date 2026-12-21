@@ -80,11 +80,17 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The script plots hard-coded latency stages for concurrency levels 1, 4, 8 and 16. Its source comments label the stage values as simulated; the generated chart is a visual model, not a live service benchmark.
+The script generates a stacked chart for concurrency levels 1, 4, 8 and 16 using fixed, explicitly simulated stage values. It validates the four concurrency inputs and creates the output directory when needed. These values are a teaching illustration, not measured observations.
 
 
 > [!WARNING]
-> The perf_counter measurement times local figure generation and save, not HTTP or GPU inference. Replace the stage inputs with timestamped measurements before using the chart as performance evidence.
+> The `perf_counter` interval is chart-generation time, not HTTP latency or GPU inference. No VisionPort service is measured. Replace the illustrative arrays with timestamped measurements from a real request pipeline before making performance claims.
+
+Run from the repository root:
+
+```bash
+python "Skills/skill 03/visionport_lifecycle_benchmark.py"
+```
 
 ## Validation checklist
 

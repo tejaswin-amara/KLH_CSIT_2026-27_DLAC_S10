@@ -76,15 +76,20 @@ N3 --> N4
 
 | File | State |
 | :--- | :--- |
-| [`TRAFFIC IMAGE PROCESSING.ipynb`](./TRAFFIC%20IMAGE%20PROCESSING.ipynb) | Present in the repository |
+| [`TRAFFIC IMAGE PROCESSING.ipynb`](./TRAFFIC%20IMAGE%20PROCESSING.ipynb) | Corrected Colab notebook |
+| [`safe_archive.py`](./safe_archive.py) | ZIP safety helper used by this notebook; covered by unit tests |
 
 ## Captured evidence and limitations
 
-The captured COCO128 run reports 128 images and 128 annotation files; 22 traffic images and 90 annotations across seven categories: car 46, bus 7, traffic light 13, truck 12, bicycle 6, motorcycle 5, stop sign 1. Average objects per traffic image: 4.09; mean normalised box width: 0.1239; height: 0.1124.
+The original COCO128 run reported 128 images and 128 annotation files; 22 traffic images and 90 traffic annotations across seven categories. Those counts are historical reference only; corrected notebook outputs were cleared and the notebook must be rerun to produce evidence for the current implementation.
 
 
 > [!WARNING]
-> This is a COCO128 traffic-category subset, not a full Indian-road dataset. The notebook expects a ZIP with YOLO-format labels and uses Colab upload widgets.
+> COCO128 is a small general-purpose dataset subset, not a representative Indian-road dataset. The notebook requires Colab and expects a ZIP containing paired `images/` and `labels/` trees with YOLO-format labels. It validates the archive before extraction and refuses unsafe paths, symbolic links, oversized entries and overwrites.
+
+The notebook imports the committed `safe_archive.py` helper and Skill 06 auditor. Run it from a clone of this repository (for example, open it from the cloned `Skills/skill 05` folder in Colab); downloading the notebook alone is not sufficient.
+
+The full YOLO dataset audit and invalid-row report are written under the temporary extraction directory. The notebook also writes a traffic-only class-count CSV.
 
 ## Validation checklist
 

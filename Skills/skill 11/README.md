@@ -21,7 +21,7 @@
 | **Course outcome** | **CO2** · BTL 3 · Apply |
 | **Module** | M2 · Inference Optimisation |
 | **Lab focus** | PyTorch-to-ONNX Export Pipeline and ONNX Graph Validation |
-| **Repository status** | Captured ONNX checker · parity pass |
+| **Repository status** | Batch-1 and batch-4 parity assertions added · re-run required |
 
 ### Objective
 
@@ -80,11 +80,11 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-Captured graph report: ONNX IR v10; input `images` shaped [batch, 3, 256, 256], output `detections` shaped [batch, 12288, 9]; batch-1 maximum absolute parity difference 8.94e-08 (passed); batch-4 output shape (4, 12288, 9).
+The previous capture reported ONNX IR v10, input [batch, 3, 256, 256], output [batch, 12288, 9], and a batch-1 maximum absolute parity difference of 8.94e-08. The notebook now selects the `dynamo=False` exporter and asserts PyTorch/ONNX parity for both batch 1 and batch 4. Old cell outputs were cleared; rerun the corrected notebook before relying on fresh numeric results.
 
 
-> [!WARNING]
-> The export log warns about `dynamic_axes` with the dynamo exporter. The generated ONNX artifact is stored in a Colab Drive path, not committed as a repository binary.
+> [!NOTE]
+> The prior `dynamic_axes`/dynamo exporter mismatch has been addressed by explicitly selecting the exporter mode compatible with `dynamic_axes`. The generated ONNX model is stored in the Colab workspace or Drive, not committed as a large binary artefact.
 
 ## Validation checklist
 

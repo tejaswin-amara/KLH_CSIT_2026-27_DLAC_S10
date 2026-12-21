@@ -80,11 +80,11 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The stored run reports Tesla T4, CUDA 13.0, PyTorch 2.14.1+cu130, Python 3.13.16 and 14.56 GB GPU memory. A 5,418-parameter CNN maps (8, 3, 64, 64) to (8, 10). Captured CPU/GPU averages are 7.9588 ms and 0.3103 ms (25.65×).
+The earlier capture reports Tesla T4, CUDA 13.0, PyTorch 2.14.1+cu130, Python 3.13.16 and 14.56 GB GPU memory. Its 5,418-parameter CNN maps (8, 3, 64, 64) to (8, 10). The recorded CPU/GPU averages were 7.9588 ms and 0.3103 ms (25.65×). These are historical outputs from the previous notebook revision.
 
 
-> [!WARNING]
-> This is a captured notebook timing, not a repeated benchmark or model-accuracy result; all eight outputs predict class 2. The notebook deletes `/content/VisionPort` recursively if that path exists, so inspect that cell before rerunning in a reused Colab workspace.
+> [!NOTE]
+> The current notebook no longer deletes an existing `/content/VisionPort` directory or changes the user's global Git identity. It creates a unique temporary workspace and configures the example Git identity only in that temporary repository. The 25.65× figure remains a historical one-off timing, not a repeated benchmark or accuracy result; all eight recorded predictions were class 2.
 
 ## Validation checklist
 

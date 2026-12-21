@@ -4,7 +4,7 @@
 
 **M1 · The Deep Learning System as a Whole** · `CO1` · Session 01 of 48
 
-![Captured notebook · 21 detections](https://img.shields.io/badge/Captured_notebook_%C2%B7_21_detections-2E8B57?style=flat-square)
+![Portable CLI · historical 21-detection capture](https://img.shields.io/badge/Captured_notebook_%C2%B7_21_detections-2E8B57?style=flat-square)
 
 [Course overview](../../README.md) · [48-session index](../README.md) · [Module CO1](../README.md#co1)
 
@@ -21,7 +21,7 @@
 | **Course outcome** | **CO1** · BTL 4 · Analyse |
 | **Module** | M1 · The Deep Learning System as a Whole |
 | **Lab focus** | VisionPort Project Orientation and Deep Learning System Lifecycle Mapping |
-| **Repository status** | Captured notebook · 21 detections |
+| **Repository status** | Portable CLI plus Colab notebook; old capture is historical |
 
 ### Objective
 
@@ -82,11 +82,19 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The YOLOv8 Nano run records 21 detections at confidence 0.25 and image size 640. See the linked detection report for classes, confidence scores and bounding boxes.
+The original YOLOv8 Nano capture records 21 detections at confidence 0.25 and image size 640. See the linked report for class names, scores and boxes. This capture predates the source corrections and is not a fresh execution of the current code.
 
 
-> [!WARNING]
-> The notebook uses Google Colab upload/download helpers. The companion .py file contains IPython `!pip` syntax and `google.colab` imports; run the notebook in Colab rather than treating this as a plain standalone Python script.
+The notebook remains Google Colab-oriented and uses Colab upload/download widgets. The companion Python file is now a standard command-line program with no IPython syntax or Colab dependency.
+
+Install and run locally:
+
+```bash
+python -m pip install ultralytics opencv-python-headless
+python "Skills/skill 01/visionport_object_detection.py" path/to/traffic.jpg --output outputs/detection.jpg
+```
+
+The first Ultralytics run downloads the `yolov8n.pt` pretrained weights. The script validates the input image, confidence threshold and output write, and reports each detection.
 
 ## Validation checklist
 

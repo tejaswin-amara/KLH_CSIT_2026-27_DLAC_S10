@@ -21,7 +21,7 @@
 | **Course outcome** | **CO2** · BTL 3 · Apply |
 | **Module** | M2 · Inference Optimisation |
 | **Lab focus** | Prepare a YOLO-Style Detector for Export: Inference Wrapper and Tensor Contracts |
-| **Repository status** | Captured contract checks · ONNX export |
+| **Repository status** | Export mode corrected · notebook re-run required |
 
 ### Objective
 
@@ -60,7 +60,7 @@ N3 --> N4
 ### Session-specific attention points
 
 - Validate rank, dtype, dimensions and finite values before the model forward pass.
-- Resolve the exporter warning by checking the dynamic-shape API for the installed PyTorch version.
+- The notebook now selects the TorchScript ONNX exporter explicitly (`dynamo=False`) when using `dynamic_axes`.
 
 ## Evidence to retain
 
@@ -80,11 +80,11 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The notebook reports a passing tensor-contract check for output shape (2, 3072, 9), float32, and catches an invalid 128×128 input where 256×256 is required. The stored output reports successful ONNX export.
+The earlier capture recorded a passing tensor-contract check for output shape (2, 3072, 9), float32, and rejected an invalid 128×128 input where 256×256 was required. The source now explicitly uses the `dynamo=False` export path with `dynamic_axes`; saved outputs were cleared and the corrected notebook must be rerun.
 
 
-> [!WARNING]
-> The exporter emits a `dynamic_axes` warning when `dynamo=True`; check the installed PyTorch version's `dynamic_shapes` interface. A separate ONNX checker/runtime parity report is not shown in this notebook's captured output.
+> [!NOTE]
+> The exporter warning from the prior revision has been addressed by using a consistent export mode. The corrected source is not yet backed by a fresh saved execution result; run it and inspect the ONNX checker and runtime before treating the lab as validated.
 
 ## Validation checklist
 

@@ -4,7 +4,7 @@
 
 **M1 · The Deep Learning System as a Whole** · `CO1` · Session 07 of 48
 
-![Partial notebook output · export not demonstrated](https://img.shields.io/badge/Partial_notebook_output_%C2%B7_export_not_demonstrated-C58A24?style=flat-square)
+![Bounded classifier smoke test · ONNX parity assertion; re-run required](https://img.shields.io/badge/Partial_notebook_output_%C2%B7_export_not_demonstrated-C58A24?style=flat-square)
 
 [Course overview](../../README.md) · [48-session index](../README.md) · [Module CO1](../README.md#co1)
 
@@ -80,11 +80,11 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The notebook sketches a small CIFAR-10 classifier, checkpoint save/load and ONNX export. Stored output ends during ONNX dependency installation; a completed export or parity result is not shown.
+The notebook is now a bounded CIFAR-10 classifier smoke test for checkpoint save/load, ONNX export, graph validation, ONNX Runtime parity and dynamic-batch handling. It trains no more than 32 batches from a 2,048-item subset. The exact input tensor is reused for PyTorch/ORT parity and a mismatch raises an assertion.
 
 
 > [!WARNING]
-> The notebook's CIFAR-10 fully connected classifier does not demonstrate the full VisionPort detector artefact chain described in the handout.
+> CIFAR-10 and the small fully connected network are a workflow smoke test only. This does not demonstrate a trained traffic detector, detection metrics, TensorRT compilation or a production VisionPort artefact chain. The previous incomplete cell outputs were cleared; the corrected notebook has not yet been re-executed.
 
 ## Validation checklist
 

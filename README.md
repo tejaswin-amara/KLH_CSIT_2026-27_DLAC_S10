@@ -119,19 +119,19 @@ The detailed session pages provide a lab objective, technical flow, practical pr
 
 | Skill | CO | Practical session | Repository evidence |
 | :---: | :---: | :--- | :--- |
-| [01](Skills/skill%2001/README.md) | CO1 | VisionPort Project Orientation and Deep Learning System Lifecycle Mapping | Captured notebook · 21 detections |
+| [01](Skills/skill%2001/README.md) | CO1 | VisionPort Project Orientation and Deep Learning System Lifecycle Mapping | Portable CLI · Colab notebook · historical capture |
 | [02](Skills/skill%2002/README.md) | CO1 | End-to-End VisionPort Architecture: FastAPI, Triton, TensorRT, Model and GPU | Documentation only · source missing |
-| [03](Skills/skill%2003/README.md) | CO1 | Inference Request Trace: API Input, Preprocessing, Model Execution and Response | Script present · simulated stage inputs |
-| [04](Skills/skill%2004/README.md) | CO1 | Project Repository, Git Workflow and PyTorch–CUDA Development Environment Setup | Captured notebook · Tesla T4 |
-| [05](Skills/skill%2005/README.md) | CO1 | COCO Dataset Exploration: Indian Traffic Images, Categories and Bounding-Box Annotations | Captured COCO128 run · 90 annotations |
-| [06](Skills/skill%2006/README.md) | CO1 | Dataset Audit and Visualisation: Class Distribution, Image Quality and Annotation Validation | Script present · CIFAR-10 baseline mismatch |
-| [07](Skills/skill%2007/README.md) | CO1 | Model Artefact Lifecycle: Architecture, Trained Checkpoint, ONNX Graph and TensorRT Engine | Partial notebook output · export not demonstrated |
-| [08](Skills/skill%2008/README.md) | CO1 | GPU Inference Execution Path and System-Level Bottleneck Identification | Captured T4 benchmark · synthetic CNN |
+| [03](Skills/skill%2003/README.md) | CO1 | Inference Request Trace: API Input, Preprocessing, Model Execution and Response | Simulated chart · no live-service benchmark |
+| [04](Skills/skill%2004/README.md) | CO1 | Project Repository, Git Workflow and PyTorch–CUDA Development Environment Setup | Workspace-safe notebook · prior T4 capture is historical |
+| [05](Skills/skill%2005/README.md) | CO1 | COCO Dataset Exploration: Indian Traffic Images, Categories and Bounding-Box Annotations | Safe ZIP handling · COCO/YOLO annotation validation |
+| [06](Skills/skill%2006/README.md) | CO1 | Dataset Audit and Visualisation: Class Distribution, Image Quality and Annotation Validation | YOLO and native COCO dataset audit · tests added |
+| [07](Skills/skill%2007/README.md) | CO1 | Model Artefact Lifecycle: Architecture, Trained Checkpoint, ONNX Graph and TensorRT Engine | Bounded classifier smoke test · ONNX parity assertion |
+| [08](Skills/skill%2008/README.md) | CO1 | GPU Inference Execution Path and System-Level Bottleneck Identification | Corrected timing boundaries · synthetic CNN only |
 | [09](Skills/skill%2009/README.md) | CO2 | Inference Baseline: Accuracy, mAP, Latency, Throughput and GPU Memory Measurement | Scaffold · implementation not present |
-| [10](Skills/skill%2010/README.md) | CO2 | Prepare a YOLO-Style Detector for Export: Inference Wrapper and Tensor Contracts | Captured contract checks · ONNX export |
-| [11](Skills/skill%2011/README.md) | CO2 | PyTorch-to-ONNX Export Pipeline and ONNX Graph Validation | Captured ONNX checker · parity pass |
-| [12](Skills/skill%2012/README.md) | CO2 | ONNX Runtime Inference and PyTorch–ONNX Prediction Parity Testing | Captured CPU parity pass · synthetic TinyYOLO |
-| [13](Skills/skill%2013/README.md) | CO2 | TensorRT Engine Compilation: Builder Configuration and FP32/FP16 Precision | Captured TensorRT 11.5 run · T4 |
+| [10](Skills/skill%2010/README.md) | CO2 | Prepare a YOLO-Style Detector for Export: Inference Wrapper and Tensor Contracts | Exporter mode corrected · re-run required |
+| [11](Skills/skill%2011/README.md) | CO2 | PyTorch-to-ONNX Export Pipeline and ONNX Graph Validation | Batch-1 and batch-4 parity assertions · re-run required |
+| [12](Skills/skill%2012/README.md) | CO2 | ONNX Runtime Inference and PyTorch–ONNX Prediction Parity Testing | One-to-one detection matching · fail-fast parity · re-run required |
+| [13](Skills/skill%2013/README.md) | CO2 | TensorRT Engine Compilation: Builder Configuration and FP32/FP16 Precision | Real TensorRT execution only · SKIPPED without CUDA/TensorRT |
 | [14](Skills/skill%2014/README.md) | CO2 | INT8 Post-Training Quantisation and Representative Calibration Dataset Preparation | Scaffold · implementation not present |
 | [15](Skills/skill%2015/README.md) | CO2 | Batching Strategy: Throughput, Latency Percentiles and Dynamic-Batch Experiments | Scaffold · implementation not present |
 | [16](Skills/skill%2016/README.md) | CO2 | TensorRT Engine Selection and Accuracy–Latency Trade-off Report | Scaffold · implementation not present |
@@ -244,17 +244,43 @@ The detailed session pages provide a lab objective, technical flow, practical pr
 
 ```text
 .
+├── .github/workflows/tests.yml
+├── .gitignore
 ├── README.md
+├── requirements.txt
 ├── assets/readme/
 │   ├── dlac-hero.svg
 │   └── dlac-skill-roadmap.svg
-└── Skills/
-    ├── README.md
-    ├── skill 01/ ... skill 48/
-    └── README.md in every skill directory
+├── Skills/
+│   ├── README.md
+│   ├── skill 01/ ... skill 48/
+│   └── README.md in every skill directory
+└── tests/
+    ├── test_benchmark.py
+    ├── test_dlac.py
+    ├── test_documentation_consistency.py
+    ├── test_notebook_safety.py
+    ├── test_repository_structure.py
+    └── test_safe_archive.py
 ```
 
-The folder naming convention is preserved: `Skills/skill 01` through `Skills/skill 48`. Existing notebooks, scripts, result reports, images and placeholder files are not changed by this documentation update.
+### Local validation
+
+Use Python 3.12 or newer for the lightweight repository tests:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+For the Skill 01 standalone detector, install its optional runtime dependencies and pass an image path:
+
+```bash
+python -m pip install ultralytics opencv-python-headless
+python "Skills/skill 01/visionport_object_detection.py" path/to/traffic.jpg --output outputs/detection.jpg
+```
+
+The notebook labs have additional dependencies and runtime requirements. PyTorch/CUDA and TensorRT must be installed for the target machine using compatible builds. GitHub Actions runs the CPU-only test suite; it does not validate CUDA or TensorRT execution.
 
 ## Academic policies
 

@@ -18,7 +18,7 @@ Department of Computer Science and Information Technology · 2026–2027 Even Se
 The skilling course contains **48 practical sessions**, organised into six outcome-aligned modules with eight sessions per course outcome. Open an individual page for the lab objective, system flow, procedure, evidence requirements, current repository files and validation checklist.
 
 > [!IMPORTANT]
-> The repository status reflects the files present when this documentation was prepared. A scaffold is not a completed lab. Captured notebook results are distinguished from partial outputs, synthetic data and simulated values.
+> The status column distinguishes runnable source from historical captures and unimplemented labs. Notebook outputs were cleared when affected notebooks were corrected; previous numerical results are historical and must not be treated as validation of current source. CUDA/TensorRT execution remains hardware-dependent.
 
 ## Curriculum map
 
@@ -46,14 +46,14 @@ Analyse a deep-learning system as a layered stack—served model, inference-opti
 
 | Skill | Session | Repository evidence |
 | :---: | :--- | :--- |
-| [**01**](./skill%2001/README.md) | VisionPort Project Orientation and Deep Learning System Lifecycle Mapping | Captured notebook · 21 detections |
+| [**01**](./skill%2001/README.md) | VisionPort Project Orientation and Deep Learning System Lifecycle Mapping | Portable CLI · Colab notebook · historical capture |
 | [**02**](./skill%2002/README.md) | End-to-End VisionPort Architecture: FastAPI, Triton, TensorRT, Model and GPU | Documentation only · source missing |
-| [**03**](./skill%2003/README.md) | Inference Request Trace: API Input, Preprocessing, Model Execution and Response | Script present · simulated stage inputs |
-| [**04**](./skill%2004/README.md) | Project Repository, Git Workflow and PyTorch–CUDA Development Environment Setup | Captured notebook · Tesla T4 |
-| [**05**](./skill%2005/README.md) | COCO Dataset Exploration: Indian Traffic Images, Categories and Bounding-Box Annotations | Captured COCO128 run · 90 annotations |
-| [**06**](./skill%2006/README.md) | Dataset Audit and Visualisation: Class Distribution, Image Quality and Annotation Validation | Script present · CIFAR-10 baseline mismatch |
-| [**07**](./skill%2007/README.md) | Model Artefact Lifecycle: Architecture, Trained Checkpoint, ONNX Graph and TensorRT Engine | Partial notebook output · export not demonstrated |
-| [**08**](./skill%2008/README.md) | GPU Inference Execution Path and System-Level Bottleneck Identification | Captured T4 benchmark · synthetic CNN |
+| [**03**](./skill%2003/README.md) | Inference Request Trace: API Input, Preprocessing, Model Execution and Response | Simulated chart · no live-service benchmark |
+| [**04**](./skill%2004/README.md) | Project Repository, Git Workflow and PyTorch–CUDA Development Environment Setup | Workspace-safe notebook · historical T4 capture |
+| [**05**](./skill%2005/README.md) | COCO Dataset Exploration: Indian Traffic Images, Categories and Bounding-Box Annotations | Safe ZIP extraction · YOLO label validation |
+| [**06**](./skill%2006/README.md) | Dataset Audit and Visualisation: Class Distribution, Image Quality and Annotation Validation | YOLO and native COCO dataset audit · tests added |
+| [**07**](./skill%2007/README.md) | Model Artefact Lifecycle: Architecture, Trained Checkpoint, ONNX Graph and TensorRT Engine | Bounded smoke test · ONNX parity assertion |
+| [**08**](./skill%2008/README.md) | GPU Inference Execution Path and System-Level Bottleneck Identification | Corrected timings · synthetic CNN only |
 
 ## CO2 · M2 · Inference Optimisation
 
@@ -62,10 +62,10 @@ Apply quantisation, pruning, distillation, ONNX export, TensorRT compilation and
 | Skill | Session | Repository evidence |
 | :---: | :--- | :--- |
 | [**09**](./skill%2009/README.md) | Inference Baseline: Accuracy, mAP, Latency, Throughput and GPU Memory Measurement | Scaffold · implementation not present |
-| [**10**](./skill%2010/README.md) | Prepare a YOLO-Style Detector for Export: Inference Wrapper and Tensor Contracts | Captured contract checks · ONNX export |
-| [**11**](./skill%2011/README.md) | PyTorch-to-ONNX Export Pipeline and ONNX Graph Validation | Captured ONNX checker · parity pass |
-| [**12**](./skill%2012/README.md) | ONNX Runtime Inference and PyTorch–ONNX Prediction Parity Testing | Captured CPU parity pass · synthetic TinyYOLO |
-| [**13**](./skill%2013/README.md) | TensorRT Engine Compilation: Builder Configuration and FP32/FP16 Precision | Captured TensorRT 11.5 run · T4 |
+| [**10**](./skill%2010/README.md) | Prepare a YOLO-Style Detector for Export: Inference Wrapper and Tensor Contracts | Exporter corrected · re-run required |
+| [**11**](./skill%2011/README.md) | PyTorch-to-ONNX Export Pipeline and ONNX Graph Validation | Batch parity checks · re-run required |
+| [**12**](./skill%2012/README.md) | ONNX Runtime Inference and PyTorch–ONNX Prediction Parity Testing | One-to-one detection matching · re-run required |
+| [**13**](./skill%2013/README.md) | TensorRT Engine Compilation: Builder Configuration and FP32/FP16 Precision | Real TensorRT execution · SKIPPED without GPU runtime |
 | [**14**](./skill%2014/README.md) | INT8 Post-Training Quantisation and Representative Calibration Dataset Preparation | Scaffold · implementation not present |
 | [**15**](./skill%2015/README.md) | Batching Strategy: Throughput, Latency Percentiles and Dynamic-Batch Experiments | Scaffold · implementation not present |
 | [**16**](./skill%2016/README.md) | TensorRT Engine Selection and Accuracy–Latency Trade-off Report | Scaffold · implementation not present |
@@ -137,7 +137,18 @@ Apply CUDA execution and memory hierarchy concepts, kernel design, occupancy rea
 | **Captured notebook/output** | Notebook and stored output are present. Values are reported as captured and are not independently reproduced by this documentation change. |
 | **Script only / partial** | Source exists, but completed execution or required validation is not shown. |
 | **Synthetic / simulated** | Inputs are generated or metrics are hard-coded; they are not live-system measurements. |
-| **Scaffold** | No lab source or output is committed yet. The README describes the handout objective only. |
+| **Scaffold** | No lab source is committed yet. The README describes the handout objective only. |
+
+## Repository checks
+
+From the repository root, run:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+```
+
+GitHub Actions runs the CPU-only regression suite for pushes to `main` and `fix/**`, and for pull requests to `main`. It does not validate CUDA, TensorRT or multi-GPU execution.
 
 ## Submission standard
 

@@ -24,9 +24,14 @@ class NotebookSafetyTests(unittest.TestCase):
         self.assertIn("tempfile.mkdtemp", source)
 
     def test_skill05_uses_guarded_extractor_not_extractall(self):
-        source = source_text(read_notebook("Skills/skill 05/TRAFFIC IMAGE PROCESSING.ipynb"))
-        self.assertIn("safe_extract_zip", source)
-        self.assertNotIn("extractall(", source)
+        notebook = read_notebook("Skills/skill 05/TRAFFIC IMAGE PROCESSING.ipynb")
+        executable_source = "\n".join(
+            "".join(cell.get("source", []))
+            for cell in notebook["cells"]
+            if cell["cell_type"] == "code"
+        )
+        self.assertIn("safe_extract_zip", executable_source)
+        self.assertNotIn("extractall(", executable_source)
 
     def test_skill13_has_no_mock_engine_or_fake_timing_fallback(self):
         source = source_text(read_notebook("Skills/skill 13/DLAC_Skill_13.ipynb"))

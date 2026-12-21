@@ -21,7 +21,7 @@
 | **Course outcome** | **CO2** · BTL 3 · Apply |
 | **Module** | M2 · Inference Optimisation |
 | **Lab focus** | ONNX Runtime Inference and PyTorch–ONNX Prediction Parity Testing |
-| **Repository status** | Captured CPU parity pass · synthetic TinyYOLO |
+| **Repository status** | One-to-one detection matching and fail-fast parity checks; re-run required |
 
 ### Objective
 
@@ -80,11 +80,11 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-The CPU-only notebook run uses five synthetic images and a TinyYOLO stand-in. ONNX opset 17 checker passes; tensor max absolute difference 3.052e-05, mean 2.902e-08, allclose(atol=1e-4, rtol=1e-3) passes, and 50/50 detections match on each of five images. Reported time: PyTorch 47.78 ms/batch, ORT 25.92 ms/batch.
+The previous CPU-only run used five synthetic images and a TinyYOLO stand-in. Its recorded tensor parity and timing values are historical. The corrected source now uses one-to-one detection matching (class, IoU and score constraints), validates decoded images and raises an error when tensor or detection parity fails. Old cell outputs were cleared; rerun the notebook to produce evidence for this version.
 
 
 > [!WARNING]
-> CUDA is false and ONNX Runtime used CPUExecutionProvider. This validates a parity workflow for the stand-in model, not real traffic-detector GPU performance.
+> The notebook continues to use a TinyYOLO stand-in and synthetic inputs unless replaced with the approved VisionPort model and real traffic images. The historical capture used CPUExecutionProvider. This validates a parity workflow only; it is not evidence of production detector accuracy or GPU performance.
 
 ## Validation checklist
 

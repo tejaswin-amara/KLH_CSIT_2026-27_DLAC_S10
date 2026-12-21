@@ -4,7 +4,7 @@
 
 **M1 · The Deep Learning System as a Whole** · `CO1` · Session 06 of 48
 
-![Script present · CIFAR-10 baseline mismatch](https://img.shields.io/badge/Script_present_%C2%B7_CIFAR-10_baseline_mismatch-C58A24?style=flat-square)
+![YOLO and native COCO dataset auditor](https://img.shields.io/badge/Script_present_%C2%B7_CIFAR-10_baseline_mismatch-C58A24?style=flat-square)
 
 [Course overview](../../README.md) · [48-session index](../README.md) · [Module CO1](../README.md#co1)
 
@@ -21,7 +21,7 @@
 | **Course outcome** | **CO1** · BTL 4 · Analyse |
 | **Module** | M1 · The Deep Learning System as a Whole |
 | **Lab focus** | Dataset Audit and Visualisation: Class Distribution, Image Quality and Annotation Validation |
-| **Repository status** | Script present · CIFAR-10 baseline mismatch |
+| **Repository status** | YOLO and native COCO dataset audit; regression tests added |
 
 ### Objective
 
@@ -59,8 +59,8 @@ N3 --> N4
 
 ### Session-specific attention points
 
-- For handout alignment, audit COCO traffic images and validate bounding-box coordinates, class IDs and missing labels.
-- Keep the existing CIFAR-10 code labelled as a separate dataset baseline.
+- The auditor targets object-detection datasets: YOLO label files or native COCO JSON, not CIFAR-10 classification data.
+- It validates class order, finite coordinates, positive box dimensions, image/category references and boxes that exceed image bounds.
 
 ## Evidence to retain
 
@@ -76,15 +76,38 @@ N3 --> N4
 
 | File | State |
 | :--- | :--- |
-| [`dlac.py`](./dlac.py) | Present in the repository |
+| [`dlac.py`](./dlac.py) | YOLO/COCO audit CLI |
+| [`../skill 05/safe_archive.py`](../skill%2005/safe_archive.py) | ZIP safety helper used by Skill 05 |
+| [`../../tests/test_dlac.py`](../../tests/test_dlac.py) | Dataset-audit regression tests |
 
-## Captured evidence and limitations
+## Run the audit
 
-The script audits up to 50,000 CIFAR-10 training samples: class counts, image dimensions, pixel intensity, edge-variance sharpness, invalid labels and corrupt images. It creates a multi-panel visual summary.
+For a YOLO-format dataset with paired `images/` and `labels/` folders:
 
+```bash
+python "Skills/skill 06/dlac.py" /path/to/dataset
+```
 
-> [!WARNING]
-> The handout asks for COCO traffic data and bounding-box validation. This script uses CIFAR-10 classification data and does not implement COCO box validation. No saved execution report is committed.
+The default class order is COCO-80. Supply a comma-separated class order for custom labels:
+
+```bash
+python "Skills/skill 06/dlac.py" /path/to/dataset --classes "person,bicycle,car,motorcycle,airplane,bus,train,truck,boat,traffic light"
+```
+
+For native COCO JSON:
+
+```bash
+python "Skills/skill 06/dlac.py" --coco-json /path/to/instances.json --images-dir /path/to/images
+```
+
+The CLI writes `dataset_audit.json`, `class_distribution.csv` and `annotation_validation.csv` under `audit_report/` by default. It does not download data.
+
+## Evidence and limitations
+
+The current implementation validates YOLO bounding boxes and native COCO JSON references; audits image dimensions and basic quality proxies; and reports missing/orphan/empty label files, corrupt images, class counts and invalid annotations. The test suite uses small generated fixtures to cover valid/invalid boxes, relative-path pairing, missing labels, sampling and native COCO references.
+
+> [!NOTE]
+> No full COCO/traffic dataset run is committed yet. The tests validate the audit logic; they do not demonstrate results on the course dataset.
 
 ## Validation checklist
 

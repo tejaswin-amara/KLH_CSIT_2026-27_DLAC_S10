@@ -4,7 +4,7 @@
 
 **M1 · The Deep Learning System as a Whole** · `CO1` · Session 08 of 48
 
-![Captured T4 benchmark · synthetic CNN](https://img.shields.io/badge/Captured_T4_benchmark_%C2%B7_synthetic_CNN-2E8B57?style=flat-square)
+![Corrected synthetic-CNN benchmark; prior output cleared and re-run required](https://img.shields.io/badge/Captured_T4_benchmark_%C2%B7_synthetic_CNN-2E8B57?style=flat-square)
 
 [Course overview](../../README.md) · [48-session index](../README.md) · [Module CO1](../README.md#co1)
 
@@ -80,11 +80,11 @@ N3 --> N4
 
 ## Captured evidence and limitations
 
-Stored synthetic-CNN benchmark on Tesla T4: batch 1 = 0.940 ms / 1,064.2 img/s / 9.3 MB; batch 8 = 1.345 ms / 5,947.8 img/s / 16.6 MB; batch 32 = 4.002 ms / 7,996.7 img/s / 41.7 MB; batch 64 = 8.780 ms / 7,289.3 img/s / 75.2 MB.
+The former Tesla T4 notebook capture reported batch-1/8/32/64 timings, throughput and memory. Those numbers predate the timing-boundary corrections and have been cleared from the notebook. Re-run the revised notebook to obtain new measurements.
 
 
 > [!WARNING]
-> These are measurements of a small randomly initialised CNN with synthetic inputs, not the complete VisionPort object-detection service. Throughput falls at batch 64; retain the workload and measurement boundary when interpreting the result.
+> This is still a synthetic microbenchmark with a randomly initialised CNN and generated tensors, not the full VisionPort detector or service. The revised code excludes host random-number generation from the H2D interval and uses CUDA events for model-step timing. The model-step interval includes framework dispatch and launch overhead; it is not a pure kernel duration.
 
 ## Validation checklist
 

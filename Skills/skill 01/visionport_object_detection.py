@@ -1,95 +1,64 @@
-# ============================================================
-# VISIONPORT - DEEP LEARNING OBJECT DETECTION
-# Experiment: Project Orientation and Lifecycle Mapping
-# Model: YOLOv8
-# Source: uploaded Skill_1.ipynb (cell 1)
-# ============================================================
+#!/usr/bin/env python3
+"""Run YOLOv8 object detection on a local image and save an annotated copy."""
+from __future__ import annotations
 
-# Run in Google Colab. The upload and download helpers below are
-# provided by google.colab.files.
-!pip install -q ultralytics
+import argparse
+from pathlib import Path
 
-import cv2
-import matplotlib.pyplot as plt
-from ultralytics import YOLO
-from google.colab import files
 
-print("=" * 60)
-print("       VISIONPORT OBJECT DETECTION SYSTEM")
-print("=" * 60)
+def run_detection(image_path, output_path="VisionPort_Detection_Output.jpg",
+                  confidence=0.25, image_size=640):
+    """Run detection; return the number of boxes saved to the annotated image."""
+    import cv2
+    from ultralytics import YOLO
 
-print("\nUpload a real photograph...")
-uploaded = files.upload()
-image_path = list(uploaded.keys())[0]
+    image_path = Path(image_path).expanduser()
+    output_path = Path(output_path).expanduser()
+    if not image_path.is_file():
+        raise FileNotFoundError(f"Input image does not exist: {image_path}")
+    if not 0.0 <= confidence <= 1.0:
+        raise ValueError("confidence must be in [0, 1]")
+    if image_size < 32:
+        raise ValueError("image_size must be at least 32")
 
-print("\nLoading YOLOv8 pretrained model...")
-model = YOLO("yolov8n.pt")
-print("Model loaded successfully!")
+    image = cv2.imread(str(image_path))
+    if image is None:
+        raise ValueError(f"OpenCV could not decode image: {image_path}")
 
-image = cv2.imread(image_path)
-if image is None:
-    raise ValueError("Image could not be loaded!")
+    model = YOLO("yolov8n.pt")
+    result = model.predict(source=str(image_path), conf=confidence,
+                           imgsz=image_size, verbose=False)[0]
+    boxes = result.boxes
+    count = int(len(boxes)) if boxes is not None else 0
 
-image_rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-print("\nImage Acquisition Completed")
-print("Original Image Size:", image_rgb.shape)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    if not cv2.imwrite(str(output_path), result.plot()):
+        raise OSError(f"Could not write annotated image: {output_path}")
 
-print("\nPerforming Object Detection...")
-results = model.predict(
-    source=image_path,
-    conf=0.25,
-    imgsz=640,
-    verbose=False
-)
+    names = model.names
+    print(f"Input image: {image_path}")
+    print(f"Image dimensions: {image.shape[1]} x {image.shape[0]}")
+    print(f"Detections: {count}")
+    if boxes is not None:
+        for index, box in enumerate(boxes, start=1):
+            class_id = int(box.cls[0].item())
+            score = float(box.conf[0].item())
+            label = names.get(class_id, str(class_id)) if isinstance(names, dict) else names[class_id]
+            coordinates = [int(value) for value in box.xyxy[0].tolist()]
+            print(f"{index}. {label} | {score:.3f} | {tuple(coordinates)}")
+    print(f"Annotated image: {output_path.resolve()}")
+    return count
 
-output_image = results[0].plot()
-output_image = cv2.cvtColor(output_image, cv2.COLOR_BGR2RGB)
 
-print("\nOBJECT DETECTION RESULTS")
-print("-" * 50)
-boxes = results[0].boxes
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("image", type=Path, help="Input photograph")
+    parser.add_argument("--output", type=Path, default=Path("VisionPort_Detection_Output.jpg"))
+    parser.add_argument("--confidence", type=float, default=0.25)
+    parser.add_argument("--image-size", type=int, default=640)
+    args = parser.parse_args()
+    run_detection(args.image, args.output, args.confidence, args.image_size)
 
-if boxes is not None and len(boxes) > 0:
-    for i, box in enumerate(boxes):
-        class_id = int(box.cls[0])
-        confidence = float(box.conf[0])
-        object_name = model.names[class_id]
-        x1, y1, x2, y2 = map(int, box.xyxy[0])
-        print(f"{i+1}. Object: {object_name}")
-        print(f"   Confidence: {confidence*100:.2f}%")
-        print(f"   Bounding Box: ({x1}, {y1}, {x2}, {y2})")
-else:
-    print("No objects detected.")
 
-plt.figure(figsize=(16, 8))
-plt.subplot(1, 2, 1)
-plt.imshow(image_rgb)
-plt.title("Original Uploaded Image", fontsize=14)
-plt.axis("off")
-plt.subplot(1, 2, 2)
-plt.imshow(output_image)
-plt.title("YOLOv8 Object Detection - Bounding Boxes", fontsize=14)
-plt.axis("off")
-plt.tight_layout()
-plt.show()
-
-output_path = "VisionPort_Detection_Output.jpg"
-cv2.imwrite(
-    output_path,
-    cv2.cvtColor(output_image, cv2.COLOR_RGB2BGR)
-)
-
-print("\n" + "=" * 60)
-print("           VISIONPORT SYSTEM REPORT")
-print("=" * 60)
-print("Image Acquisition       : SUCCESS")
-print("Image Preprocessing     : SUCCESS")
-print("YOLOv8 Model Loading    : SUCCESS")
-print("Object Detection        : SUCCESS")
-print("Bounding Box Generation: SUCCESS")
-print("Output Visualization    : SUCCESS")
-print("Total Objects Detected :", len(boxes))
-print("=" * 60)
-print("VISIONPORT PIPELINE COMPLETED!")
-
-files.download(output_path)
+if __name__ == "__main__":
+    main()

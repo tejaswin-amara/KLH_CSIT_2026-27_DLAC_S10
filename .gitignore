@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Local datasets and generated model/inference artefacts
+data/
+datasets/
+runs/
+outputs/
+audit_report/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.trt
+*.cache
